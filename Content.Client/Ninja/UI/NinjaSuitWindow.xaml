@@ -1,0 +1,158 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+<ninja:NinjaSuitWindow xmlns="https://spacestation14.io"
+                       xmlns:ninja="clr-namespace:Content.Client.Ninja.UI"
+                       xmlns:controls="clr-namespace:Content.Client.Ninja.UI.Controls"
+                       xmlns:views="clr-namespace:Content.Client.Ninja.UI.Views"
+                       xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                       MinSize="980 620"
+                       SetSize="1140 700">
+
+    <PanelContainer StyleClasses="NinjaUiChassis">
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+
+            <!-- LEFT STOLAS HARDWARE RAIL -->
+            <PanelContainer StyleClasses="NinjaUiRail"
+                            MinWidth="248"
+                            MaxWidth="256"
+                            VerticalExpand="True"
+                            Margin="0 0 8 0">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+
+                    <!-- Brand Nameplate (no spider emblem) -->
+                    <BoxContainer Orientation="Vertical" Margin="0 2 0 8">
+                        <Label Text="{Loc 'ninja-ui-brand-title'}" StyleClasses="NinjaUiTitle" />
+                        <Label Text="{Loc 'ninja-ui-brand-os'}" StyleClasses="NinjaUiMonoDim" />
+                    </BoxContainer>
+
+                    <!-- VotV 3-Stripe Retro Ribbon -->
+                    <BoxContainer Orientation="Vertical" Margin="0 0 0 10">
+                        <PanelContainer StyleClasses="NinjaUiRibbonA" MinHeight="3" />
+                        <PanelContainer StyleClasses="NinjaUiRibbonB" MinHeight="3" Margin="0 2 0 2" />
+                        <PanelContainer StyleClasses="NinjaUiRibbonC" MinHeight="3" />
+                    </BoxContainer>
+
+                    <!-- 3 Module Selector Buttons -->
+                    <ContainerButton Name="MatrixTabButton"
+                                     StyleClasses="NinjaUiRailNavBtn"
+                                     HorizontalExpand="True"
+                                     Margin="0 0 0 4">
+                        <BoxContainer Orientation="Horizontal" VerticalAlignment="Center" Margin="2 2">
+                            <PanelContainer StyleClasses="NinjaUiRailLed" MinWidth="4" MaxWidth="4" VerticalExpand="True" Margin="0 0 8 0" />
+                            <Label Text="{Loc 'ninja-ui-tab-matrix'}" VerticalAlignment="Center" />
+                        </BoxContainer>
+                    </ContainerButton>
+
+                    <ContainerButton Name="TelemetryTabButton"
+                                     StyleClasses="NinjaUiRailNavBtn"
+                                     HorizontalExpand="True"
+                                     Margin="0 0 0 4">
+                        <BoxContainer Orientation="Horizontal" VerticalAlignment="Center" Margin="2 2">
+                            <PanelContainer StyleClasses="NinjaUiRailLed" MinWidth="4" MaxWidth="4" VerticalExpand="True" Margin="0 0 8 0" />
+                            <Label Text="{Loc 'ninja-ui-tab-telemetry'}" VerticalAlignment="Center" />
+                        </BoxContainer>
+                    </ContainerButton>
+
+                    <ContainerButton Name="CodexTabButton"
+                                     StyleClasses="NinjaUiRailNavBtn"
+                                     HorizontalExpand="True"
+                                     Margin="0 0 0 10">
+                        <BoxContainer Orientation="Horizontal" VerticalAlignment="Center" Margin="2 2">
+                            <PanelContainer StyleClasses="NinjaUiRailLed" MinWidth="4" MaxWidth="4" VerticalExpand="True" Margin="0 0 8 0" />
+                            <Label Text="{Loc 'ninja-ui-tab-codex'}" VerticalAlignment="Center" />
+                        </BoxContainer>
+                    </ContainerButton>
+
+                    <!-- Reactor Telemetry Well (spaced label + %, clean 16-segment gauge) -->
+                    <PanelContainer StyleClasses="NinjaUiTelemetryBox" Margin="0 0 0 8">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                            <BoxContainer Orientation="Horizontal" Margin="0 0 0 6">
+                                <Label Text="{Loc 'ninja-ui-reactor-label'}"
+                                       StyleClasses="NinjaUiDeckHeader"
+                                       VerticalAlignment="Center"
+                                       HorizontalExpand="True"
+                                       Margin="0 0 8 0" />
+                                <Label Name="ChargePercent"
+                                       Text="100%"
+                                       StyleClasses="NinjaUiChargeValue"
+                                       VerticalAlignment="Center" />
+                            </BoxContainer>
+
+                            <controls:NinjaChargeGauge Name="ChargeGauge"
+                                                       HorizontalExpand="True"
+                                                       MinHeight="16"
+                                                       Margin="0 0 0 6" />
+
+                            <Label Name="VoltageStatusLabel"
+                                   Text="{Loc 'ninja-ui-voltage-stable'}"
+                                   StyleClasses="NinjaUiMonoDim" />
+                        </BoxContainer>
+                    </PanelContainer>
+
+                    <!-- Real Charge Graph & Event Log -->
+                    <controls:NinjaHackerFeed Name="HackerFeed"
+                                              HorizontalExpand="True"
+                                              VerticalExpand="True" />
+
+                </BoxContainer>
+            </PanelContainer>
+
+            <!-- RIGHT MAIN CRT WORKSPACE -->
+            <PanelContainer StyleClasses="NinjaUiWorkspace"
+                            HorizontalExpand="True"
+                            VerticalExpand="True">
+                <controls:NinjaBackdrop Name="Backdrop"
+                                        StyleClasses="NinjaUiRoot"
+                                        HorizontalExpand="True"
+                                        VerticalExpand="True" />
+
+                <BoxContainer Orientation="Vertical"
+                              HorizontalExpand="True"
+                              VerticalExpand="True"
+                              Margin="4 4 4 4">
+
+                    <!-- Top SS14 StripeBack Workspace Bus -->
+                    <ui:StripeBack Margin="0 0 0 6">
+                        <BoxContainer Orientation="Horizontal" VerticalAlignment="Center" Margin="6 3 4 3">
+                            <Label Name="WorkspaceTitle"
+                                   StyleClasses="NinjaUiHeaderTitle"
+                                   VerticalAlignment="Center"
+                                   Margin="0 0 8 0" />
+
+                            <Label Name="StanceStatusLabel"
+                                   StyleClasses="NinjaUiHeaderStatus"
+                                   VerticalAlignment="Center"
+                                   HorizontalExpand="True"
+                                   ClipText="True"
+                                   Margin="0 0 8 0" />
+
+                            <TextureButton Name="CloseButton"
+                                           StyleClasses="windowCloseButton"
+                                           VerticalAlignment="Center" />
+                        </BoxContainer>
+                    </ui:StripeBack>
+
+                    <!-- Workspace View Host (calm tab switch) -->
+                    <Control HorizontalExpand="True" VerticalExpand="True" RectClipContent="True">
+                        <views:NinjaNeuralMatrixView Name="MatrixView"
+                                                     HorizontalExpand="True"
+                                                     VerticalExpand="True" />
+                        <views:NinjaTelemetryView Name="TelemetryView"
+                                                  HorizontalExpand="True"
+                                                  VerticalExpand="True"
+                                                  Visible="False" />
+                        <views:NinjaCodexView Name="CodexView"
+                                              HorizontalExpand="True"
+                                              VerticalExpand="True"
+                                              Visible="False" />
+                    </Control>
+
+                </BoxContainer>
+            </PanelContainer>
+
+        </BoxContainer>
+    </PanelContainer>
+
+    <!-- Boot Overlay -->
+    <controls:NinjaBootOverlay Name="BootOverlay" />
+</ninja:NinjaSuitWindow>

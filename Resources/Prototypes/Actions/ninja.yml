@@ -69,6 +69,25 @@
   - type: InstantAction
     event: !type:ToggleActionEvent
 
+# TEST UI - opens the prototype ninja suit interface. No gameplay effect.
+- type: entity
+  parent: BaseAction
+  id: ActionOpenNinjaSuitUi
+  name: Suit interface
+  description: Opens the ninja suit interface.
+  components:
+  - type: Action
+    # Without a use delay a single key press can perform the action more than once
+    # (input + prediction replay). Every other ninja action has one for this reason.
+    useDelay: 0.5
+    icon:
+      sprite: Clothing/OuterClothing/Suits/spaceninja.rsi
+      state: icon
+    itemIconStyle: NoItem
+    priority: -8
+  - type: InstantAction
+    event: !type:OpenNinjaSuitUiEvent {}
+
 # katana
 - type: entity
   parent: BaseAction

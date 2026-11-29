@@ -75,6 +75,18 @@ public sealed partial class NinjaSuitComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan EmpDuration = TimeSpan.FromSeconds(60);
+
+    /// <summary>
+    /// The action id used to open the ninja suit interface.
+    /// </summary>
+    [DataField]
+    public EntProtoId InterfaceAction = "ActionOpenNinjaSuitUi";
+
+    /// <summary>
+    /// Action that opens the ninja suit interface window.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public EntityUid? InterfaceActionEntity;
 }
 
 public sealed partial class RecallKatanaEvent : InstantActionEvent;

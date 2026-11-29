@@ -1,0 +1,68 @@
+// STOLAS // SPIDER OS MK-IV CRT console backdrop shader.
+// Deep obsidian phosphor glass with pixel-exact FRAGCOORD.y scanlines,
+// soft radial corner accent glow, CRT edge vignette, vertical refresh sweep,
+// and pulse-boosted horizontal sync micro-shift.
+
+light_mode unshaded;
+
+uniform lowp vec4 base_color;
+uniform lowp vec4 accent;
+uniform lowp float intensity;
+uniform lowp float pulse;
+
+lowp float hash(lowp vec2 p)
+{
+    p = fract(p * vec2(233.34, 851.73));
+    p += dot(p, p + 23.45);
+    return fract(p.x * p.y);
+}
+
+void fragment()
+{
+    highp vec2 uv = UV;
+    highp vec3 col = base_color.rgb;
+
+    // Rare horizontal sync micro-shift, momentarily boosted on stance/pulse change
+    highp float bandY = floor(FRAGCOORD.y * 0.125);
+    highp float timeStep = floor(TIME * 5.5);
+    highp float bandRand = hash(vec2(timeStep, bandY));
+    highp float idleBurst = step(0.92, sin(TIME * 0.71)) * step(0.988, bandRand);
+    highp float pulseBurst = pulse * step(0.74, bandRand);
+    highp float shiftMask = clamp(idleBurst + pulseBurst, 0.0, 1.0);
+    uv.x += (bandRand - 0.5) * (0.008 * idleBurst + 0.045 * pulseBurst);
+
+    // Deep obsidian base + soft radial corner glow in active accent
+    highp vec2 centered = uv - 0.5;
+    highp float radial = length(centered);
+    highp float cornerGlow = smoothstep(0.32, 0.72, radial);
+    col += accent.rgb * cornerGlow * (0.060 + 0.095 * pulse) * intensity;
+
+    // Horizontal sync line accent bloom
+    col += accent.rgb * shiftMask * (0.045 + 0.16 * pulse) * intensity;
+
+    // Soft vertical refresh sweep
+    highp float sweepPos = fract(TIME * 0.11);
+    highp float d = abs(uv.y - sweepPos);
+    d = min(d, 1.0 - d);
+    highp float sweep = smoothstep(0.085, 0.0, d) * intensity;
+    col += accent.rgb * sweep * (0.038 + 0.045 * pulse);
+
+    // Stance-change phosphor bloom
+    col += accent.rgb * pulse * 0.045 * intensity;
+
+    // Pixel-exact horizontal CRT scanlines via FRAGCOORD.y
+    highp float scan = mod(floor(FRAGCOORD.y), 2.0);
+    col *= 1.0 - 0.055 * intensity * scan;
+
+    // Tight CRT edge vignette
+    highp vec2 edge = abs(centered) * 2.0;
+    highp float edgeBox = pow(clamp(max(edge.x, edge.y), 0.0, 1.0), 4.0);
+    highp float vig = clamp(1.0 - dot(centered, centered) * 0.68 - edgeBox * 0.42, 0.22, 1.0);
+    col *= mix(1.0, vig, 0.62 * intensity);
+
+    // Subtle phosphor grain
+    highp float grain = hash(FRAGCOORD.xy * 0.5 + vec2(TIME * 37.0, TIME * 61.0));
+    col += (grain - 0.5) * 0.006 * intensity;
+
+    COLOR = vec4(clamp(col, 0.0, 1.0), base_color.a);
+}

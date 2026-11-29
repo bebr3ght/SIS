@@ -37,3 +37,10 @@
   path: "/Textures/_Goobstation/Shaders/dodge.swsl"
   params:
     progress: 0.0
+
+# All parameters (base_color, accent, intensity) are pushed from C# in NinjaBackdrop,
+# so no defaults are declared here — that avoids prototype-time parsing of colour values.
+- type: shader
+  id: NinjaConsole
+  kind: source
+  path: "/Textures/_Goobstation/Shaders/ninja_console.swsl"

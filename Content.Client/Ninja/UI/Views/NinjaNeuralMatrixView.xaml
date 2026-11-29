@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+<Control xmlns="https://spacestation14.io"
+         xmlns:controls="clr-namespace:Content.Client.Ninja.UI.Controls"
+         HorizontalExpand="True"
+         VerticalExpand="True">
+
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+
+        <!-- Left 360° Concentric Orb-Weaver Spider Web Matrix -->
+        <PanelContainer StyleClasses="NinjaUiScopeBezel"
+                        HorizontalExpand="True"
+                        VerticalExpand="True"
+                        RectClipContent="True"
+                        Margin="0 0 8 0">
+            <controls:NinjaSkillTree Name="SkillTree"
+                                     HorizontalExpand="True"
+                                     VerticalExpand="True" />
+        </PanelContainer>
+
+        <!-- Right Full-Height Module Inspector & Install Dock (no ScrollContainer needed) -->
+        <PanelContainer StyleClasses="NinjaUiInspectorPanel"
+                        MinWidth="310"
+                        MaxWidth="336"
+                        VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+
+                <!-- Header Row + Quota -->
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 6">
+                    <Label Text="{Loc 'ninja-ui-inspector-heading'}"
+                           StyleClasses="NinjaUiDeckHeader"
+                           HorizontalExpand="True"
+                           VerticalAlignment="Center" />
+                    <PanelContainer StyleClasses="NinjaUiStatChip" VerticalAlignment="Center">
+                        <Label Name="MatrixQuotaLabel" StyleClasses="NinjaUiStatChipText" />
+                    </PanelContainer>
+                </BoxContainer>
+
+                <Label Name="InspectorTitle"
+                       StyleClasses="NinjaUiSectionHeading"
+                       ClipText="True"
+                       Margin="0 2 0 6" />
+
+                <!-- Path & Status Chips -->
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 6">
+                    <PanelContainer StyleClasses="NinjaUiStatChip" Margin="0 0 6 0" VerticalAlignment="Center">
+                        <Label Name="BranchBadge"
+                               StyleClasses="NinjaUiBranchBadge"
+                               VerticalAlignment="Center" />
+                    </PanelContainer>
+                    <PanelContainer StyleClasses="NinjaUiStatChip" VerticalAlignment="Center">
+                        <Label Name="StatusBadge"
+                               StyleClasses="NinjaUiStatChipText"
+                               VerticalAlignment="Center" />
+                    </PanelContainer>
+                </BoxContainer>
+
+                <!-- Cost & Cooldown Chips -->
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 8">
+                    <PanelContainer StyleClasses="NinjaUiStatChip" Margin="0 0 6 0">
+                        <Label Name="StatChip2" StyleClasses="NinjaUiStatChipText" />
+                    </PanelContainer>
+                    <PanelContainer StyleClasses="NinjaUiStatChip">
+                        <Label Name="StatChip3" StyleClasses="NinjaUiStatChipText" />
+                    </PanelContainer>
+                </BoxContainer>
+
+                <!-- Full-height Description top-aligned directly under chips (zero scroll) -->
+                <BoxContainer Orientation="Vertical"
+                              HorizontalExpand="True"
+                              VerticalExpand="True"
+                              Margin="0 6 0 10">
+                    <RichTextLabel Name="InspectorBody"
+                                   StyleClasses="NinjaUiDetailText"
+                                   HorizontalExpand="True"
+                                   VerticalAlignment="Top" />
+                </BoxContainer>
+
+                <!-- Bottom Action & Mode Controls -->
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                    <PanelContainer Name="HeatChipPanel"
+                                    StyleClasses="NinjaUiStatChip"
+                                    HorizontalExpand="True"
+                                    Visible="False"
+                                    Margin="0 0 0 6">
+                        <Label Name="HeatStatusLabel"
+                               StyleClasses="NinjaUiStatChipText"
+                               HorizontalAlignment="Center" />
+                    </PanelContainer>
+
+                    <ContainerButton Name="AutoSmokeToggleButton"
+                                     StyleClasses="NinjaUiSegBtn"
+                                     HorizontalExpand="True"
+                                     Visible="False"
+                                     Margin="0 0 0 6">
+                        <Label Name="AutoSmokeLabel"
+                               StyleClasses="NinjaUiSegBtnLabel"
+                               HorizontalAlignment="Center" />
+                    </ContainerButton>
+
+                    <ContainerButton Name="InstallModuleButton"
+                                     StyleClasses="NinjaUiInstallBtn"
+                                     HorizontalExpand="True">
+                        <Label Name="InstallButtonLabel"
+                               Text="{Loc 'ninja-ui-mod-install-btn'}"
+                               StyleClasses="NinjaUiInstallBtnLabel"
+                               HorizontalAlignment="Center" />
+                    </ContainerButton>
+                </BoxContainer>
+
+            </BoxContainer>
+        </PanelContainer>
+
+    </BoxContainer>
+</Control>

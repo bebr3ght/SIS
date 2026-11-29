@@ -1,0 +1,113 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+<Control xmlns="https://spacestation14.io"
+         xmlns:controls="clr-namespace:Content.Client.Ninja.UI.Controls"
+         HorizontalExpand="True"
+         VerticalExpand="True">
+
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+
+        <!-- Left Protocol List (widened so titles never clip) -->
+        <PanelContainer StyleClasses="NinjaUiCodexListPanel"
+                        MinWidth="300"
+                        MaxWidth="320"
+                        VerticalExpand="True"
+                        Margin="0 0 8 0">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <Label Text="{Loc 'ninja-ui-codex-heading'}"
+                       StyleClasses="NinjaUiDeckHeader"
+                       ClipText="True"
+                       Margin="0 0 0 8" />
+                <ScrollContainer HorizontalExpand="True"
+                                 VerticalExpand="True"
+                                 HScrollEnabled="False">
+                    <BoxContainer Name="ProtocolList"
+                                  Orientation="Vertical"
+                                  HorizontalExpand="True" />
+                </ScrollContainer>
+            </BoxContainer>
+        </PanelContainer>
+
+        <!-- Right Simulator + Structured Tactical Dossier -->
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+
+            <PanelContainer StyleClasses="NinjaUiCodexVisualizerWell"
+                            HorizontalExpand="True"
+                            VerticalExpand="True"
+                            MinHeight="230"
+                            RectClipContent="True"
+                            SizeFlagsStretchRatio="1.15"
+                            Margin="0 0 0 8">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 4">
+                        <Label Text="{Loc 'ninja-ui-codex-sim-label'}"
+                               StyleClasses="NinjaUiDeckHeader"
+                               HorizontalExpand="True"
+                               VerticalAlignment="Center"
+                               ClipText="True" />
+                        <PanelContainer StyleClasses="NinjaUiStatChip"
+                                        VerticalAlignment="Center"
+                                        Margin="6 0 0 0">
+                            <Label Name="SimCodeBadge"
+                                   StyleClasses="NinjaUiBranchBadge"
+                                   VerticalAlignment="Center" />
+                        </PanelContainer>
+                    </BoxContainer>
+                    <controls:NinjaProtocolVisualizer Name="ProtocolVisualizer"
+                                                      HorizontalExpand="True"
+                                                      VerticalExpand="True"
+                                                      MinHeight="185" />
+                </BoxContainer>
+            </PanelContainer>
+
+            <PanelContainer StyleClasses="NinjaUiCodexDossierWell"
+                            HorizontalExpand="True"
+                            VerticalExpand="True"
+                            MinHeight="215"
+                            SizeFlagsStretchRatio="0.85">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 0 4">
+                        <Label Text="{Loc 'ninja-ui-codex-dossier-heading'}"
+                               StyleClasses="NinjaUiDeckHeader"
+                               VerticalAlignment="Center" />
+                        <Control HorizontalExpand="True" />
+                        <PanelContainer StyleClasses="NinjaUiStatChip"
+                                        VerticalAlignment="Center">
+                            <Label Name="DossierTag"
+                                   StyleClasses="NinjaUiBranchBadge"
+                                   VerticalAlignment="Center" />
+                        </PanelContainer>
+                    </BoxContainer>
+
+                    <Label Name="DossierTitle"
+                           StyleClasses="NinjaUiSectionHeading"
+                           ClipText="True"
+                           Margin="0 0 0 6" />
+
+                    <BoxContainer Orientation="Horizontal" Margin="0 0 0 6">
+                        <PanelContainer StyleClasses="NinjaUiStatChip" Margin="0 0 6 0">
+                            <Label Name="StatChip1" StyleClasses="NinjaUiStatChipText" />
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="NinjaUiStatChip" Margin="0 0 6 0">
+                            <Label Name="StatChip2" StyleClasses="NinjaUiStatChipText" />
+                        </PanelContainer>
+                        <PanelContainer StyleClasses="NinjaUiStatChip">
+                            <Label Name="StatChip3" StyleClasses="NinjaUiStatChipText" />
+                        </PanelContainer>
+                    </BoxContainer>
+
+                    <ScrollContainer HorizontalExpand="True"
+                                     VerticalExpand="True"
+                                     HScrollEnabled="False">
+                        <RichTextLabel Name="DossierBody"
+                                       StyleClasses="NinjaUiDetailText"
+                                       HorizontalExpand="True"
+                                       VerticalAlignment="Top" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+        </BoxContainer>
+
+    </BoxContainer>
+</Control>

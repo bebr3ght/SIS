@@ -56,18 +56,27 @@ public abstract partial class SharedNinjaSuitSystem : EntitySystem
         var (uid, comp) = ent;
         _actionContainer.EnsureAction(uid, ref comp.RecallKatanaActionEntity, comp.RecallKatanaAction);
         _actionContainer.EnsureAction(uid, ref comp.EmpActionEntity, comp.EmpAction);
+        _actionContainer.EnsureAction(uid, ref comp.InterfaceActionEntity, comp.InterfaceAction);
         Dirty(uid, comp);
     }
 
     /// <summary>
-    /// Add all the actions when a suit is equipped by a ninja.
+    /// Add the suit's actions when it is equipped.
+    ///
+    /// The interface button is intentionally available to <b>anyone</b> wearing the suit:
+    /// it is a test UI and has no permissions attached. The combat actions
+    /// (katana recall, EMP) still require the wearer to actually be a ninja.
     /// </summary>
     private void OnGetItemActions(Entity<NinjaSuitComponent> ent, ref GetItemActionsEvent args)
     {
+        var comp = ent.Comp;
+
+        // Unrestricted on purpose: test UI, no ninja check.
+        args.AddAction(ref comp.InterfaceActionEntity, comp.InterfaceAction);
+
         if (!_ninja.IsNinja(args.User))
             return;
 
-        var comp = ent.Comp;
         args.AddAction(ref comp.RecallKatanaActionEntity, comp.RecallKatanaAction);
         args.AddAction(ref comp.EmpActionEntity, comp.EmpAction);
     }

@@ -1,0 +1,66 @@
+- type: entity
+  parent: BaseAction
+  id: ActionSisSmokeScreen
+  name: Smoke screen
+  description: Deploys a dense tactical smoke cloud around the suit wearer.
+  components:
+  - type: Action
+    useDelay: 3
+    icon:
+      sprite: Objects/Weapons/Grenades/smoke.rsi
+      state: icon
+    itemIconStyle: NoItem
+    priority: -14
+  - type: InstantAction
+    event: !type:SisSmokeScreenActionEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionSisJohyo
+  name: Integrated Johyo
+  description: Launches a chained energy kunai to pull a target toward you and knock them down.
+  components:
+  - type: Action
+    useDelay: 5
+    icon:
+      sprite: Interface/Actions/jump.rsi
+      state: icon
+    itemIconStyle: NoItem
+    priority: -15
+  - type: TargetAction
+    checkCanAccess: false
+    range: 7
+  - type: WorldTargetAction
+    event: !type:SisJohyoActionEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionSisHealingCocktail
+  name: Healing cocktail
+  description: Injects Chiyurizine nanomedicine directly into your bloodstream (3 charges, overdose above 30u).
+  components:
+  - type: Action
+    useDelay: 4
+    icon:
+      sprite: Objects/Specific/Medical/advanced_jetinjector.rsi
+      state: jetinjector_filled4
+    itemIconStyle: NoItem
+    priority: -16
+  - type: InstantAction
+    event: !type:SisHealingCocktailActionEvent {}
+
+- type: entity
+  parent: BaseAction
+  id: ActionSisAdrenalineBoost
+  name: Adrenaline surge
+  description: Injects combat adrenaline stimulant boosting movement speed and purging stuns.
+  components:
+  - type: Action
+    useDelay: 10
+    icon:
+      sprite: Objects/Specific/Medical/advanced_jetinjector.rsi
+      state: jetinjector_filled2
+    itemIconStyle: NoItem
+    priority: -17
+  - type: InstantAction
+    event: !type:SisAdrenalineBoostActionEvent {}
